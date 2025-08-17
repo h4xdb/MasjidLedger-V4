@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Information & Search - Masjid ERP System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-search me-2"></i>Information & Search</h1>
+</div>
+
+<!-- Search Form -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Search & Filter</h5>
+    </div>
+    <div class="card-body">
+        <form method="GET">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label for="type" class="form-label">Transaction Type</label>
+                    <select class="form-select" id="type" name="type" onchange="this.form.submit()">
+                        <option value="receipts" {% if transaction_type == 'receipts' %}selected{% endif %}>Receipts (Income)</option>
+                        <option value="expenses" {% if transaction_type == 'expenses' %}selected{% endif %}>Expenses</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-select" id="category" name="category" onchange="this.form.submit()">
+                        <option value="">All Categories</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}" {% if category_filter|string == category.id|string %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <label for="search" class="form-label">Search</label>
+                    <input type="text" class="form-control" id="search" name="search" 
+                           value="{{ search_query }}" placeholder="Search descriptions, book numbers...">
+                </div>
+                
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">&nbsp;</label>
+                    <div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Results -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5>
+            {% if transaction_type == 'receipts' %}
+                Receipt Results
+            {% else %}
+                Expense Results
+            {% endif %}
+        </h5>
+        <div>
+            <span class="badge bg-primary">{{ transactions|length }} records</span>
+            <span class="badge bg-{% if transaction_type == 'receipts' %}success{% else %}danger{% endif %}">
+                Total: ₹{{ "%.2f"|format(total_amount) }}
+            </span>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if transactions %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            {% if transaction_type == 'receipts' %}
+                                <th>Book #</th>
+                                <th>Receipt #</th>
+                            {% endif %}
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>{{ transaction.date.strftime('%Y-%m-%d') }}</td>
+                            {% if transaction_type == 'receipts' %}
+                                <td><span class="badge bg-info">{{ transaction.receipt_book.book_number }}</span></td>
+                                <td><strong>{{ transaction.receipt_number }}</strong></td>
+                            {% endif %}
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {% if transaction_type == 'receipts' %}
+                                        {{ transaction.income_category.name }}
+                                    {% else %}
+                                        {{ transaction.expense_category.name }}
+                                    {% endif %}
+                                </span>
+                            </td>
+                            <td>{{ transaction.description or '-' }}</td>
+                            <td>
+                                <strong class="text-{% if transaction_type == 'receipts' %}success{% else %}danger{% endif %}">
+                                    ₹{{ "%.2f"|format(transaction.amount) }}
+                                </strong>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                <h5 class="text-muted">No results found</h5>
+                <p class="text-muted">
+                    {% if search_query or category_filter %}
+                        Try adjusting your search criteria or filters.
+                    {% else %}
+                        No {% if transaction_type == 'receipts' %}receipts{% else %}expenses{% endif %} have been recorded yet.
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

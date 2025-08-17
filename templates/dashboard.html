@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Masjid ERP System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h1 class="display-5 font-weight-bold text-dark mb-2">
+            <i class="fas fa-chart-line me-3 text-primary"></i>Dashboard
+        </h1>
+        <p class="text-muted mb-0">Financial overview and recent activity</p>
+    </div>
+    <div class="text-end">
+        <small class="text-muted">Financial Overview</small>
+    </div>
+</div>
+
+<!-- Professional Summary Cards -->
+<div class="row mb-5">
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card" style="background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title text-white mb-1 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Total Income</h6>
+                        <h2 class="text-white mb-0 font-weight-bold">₹{{ "%.2f"|format(total_income) }}</h2>
+                        <small class="text-white-50">This Month</small>
+                    </div>
+                    <div class="text-white-50">
+                        <i class="fas fa-arrow-trend-up fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ffa8a8 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title text-white mb-1 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Total Expenses</h6>
+                        <h2 class="text-white mb-0 font-weight-bold">₹{{ "%.2f"|format(total_expenses) }}</h2>
+                        <small class="text-white-50">This Month</small>
+                    </div>
+                    <div class="text-white-50">
+                        <i class="fas fa-arrow-trend-down fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card" style="background: linear-gradient(135deg, {% if balance >= 0 %}#4facfe 0%, #00f2fe{% else %}#ffb347 0%, #ffcc33{% endif %} 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title text-white mb-1 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Net Balance</h6>
+                        <h2 class="text-white mb-0 font-weight-bold">₹{{ "%.2f"|format(balance) }}</h2>
+                        <small class="text-white-50">{% if balance >= 0 %}Surplus{% else %}Deficit{% endif %}</small>
+                    </div>
+                    <div class="text-white-50">
+                        <i class="fas fa-scale-balanced fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="card-title text-white mb-1 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Total Receipts</h6>
+                        <h2 class="text-white mb-0 font-weight-bold">{{ total_receipts }}</h2>
+                        <small class="text-white-50">Generated</small>
+                    </div>
+                    <div class="text-white-50">
+                        <i class="fas fa-receipt fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clock me-2"></i>Recent Receipts</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_receipts %}
+                    <div class="list-group list-group-flush">
+                        {% for receipt in recent_receipts %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Receipt #{{ receipt.receipt_number }}</strong><br>
+                                <small class="text-muted">{{ receipt.income_category.name }} - {{ receipt.date.strftime('%Y-%m-%d') }}</small>
+                            </div>
+                            <span class="badge bg-success">₹{{ "%.2f"|format(receipt.amount) }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No receipts yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-clock me-2"></i>Recent Expenses</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_expenses %}
+                    <div class="list-group list-group-flush">
+                        {% for expense in recent_expenses %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ expense.expense_category.name }}</strong><br>
+                                <small class="text-muted">{{ expense.description[:50] }}... - {{ expense.date.strftime('%Y-%m-%d') }}</small>
+                            </div>
+                            <span class="badge bg-danger">₹{{ "%.2f"|format(expense.amount) }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">No expenses yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

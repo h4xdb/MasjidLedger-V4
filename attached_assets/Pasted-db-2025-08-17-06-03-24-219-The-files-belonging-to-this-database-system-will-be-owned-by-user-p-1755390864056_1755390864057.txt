@@ -1,0 +1,195 @@
+db  | 2025-08-17 06:03:24.219 | The files belonging to this database system will be owned by user "postgres".
+db  | 2025-08-17 06:03:24.219 | This user must also own the server process.
+db  | 2025-08-17 06:03:24.219 | 
+db  | 2025-08-17 06:03:24.219 | The database cluster will be initialized with locale "en_US.utf8".
+db  | 2025-08-17 06:03:24.219 | The default database encoding has accordingly been set to "UTF8".
+db  | 2025-08-17 06:03:24.219 | The default text search configuration will be set to "english".
+db  | 2025-08-17 06:03:24.219 | 
+db  | 2025-08-17 06:03:24.219 | Data page checksums are disabled.
+db  | 2025-08-17 06:03:24.219 | 
+db  | 2025-08-17 06:03:24.220 | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db  | 2025-08-17 06:03:24.226 | creating subdirectories ... ok
+db  | 2025-08-17 06:03:24.226 | selecting dynamic shared memory implementation ... posix
+db  | 2025-08-17 06:03:24.314 | selecting default max_connections ... 100
+db  | 2025-08-17 06:03:24.419 | selecting default shared_buffers ... 128MB
+db  | 2025-08-17 06:03:24.705 | selecting default time zone ... UTC
+db  | 2025-08-17 06:03:24.711 | creating configuration files ... ok
+db  | 2025-08-17 06:03:25.090 | running bootstrap script ... ok
+db  | 2025-08-17 06:03:25.612 | sh: locale: not found
+db  | 2025-08-17 06:03:25.612 | 2025-08-17 00:33:25.612 UTC [35] WARNING:  no usable system locales were found
+db  | 2025-08-17 06:03:26.986 | performing post-bootstrap initialization ... ok
+db  | 2025-08-17 06:03:27.584 | syncing data to disk ... ok
+db  | 2025-08-17 06:03:27.584 | 
+db  | 2025-08-17 06:03:27.584 | 
+db  | 2025-08-17 06:03:27.584 | Success. You can now start the database server using:
+db  | 2025-08-17 06:03:27.584 | 
+db  | 2025-08-17 06:03:27.584 |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db  | 2025-08-17 06:03:27.584 | 
+db  | 2025-08-17 06:03:27.584 | initdb: warning: enabling "trust" authentication for local connections
+db  | 2025-08-17 06:03:27.584 | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db  | 2025-08-17 06:03:27.660 | waiting for server to start....2025-08-17 00:33:27.659 UTC [41] LOG:  starting PostgreSQL 15.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db  | 2025-08-17 06:03:27.666 | 2025-08-17 00:33:27.665 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db  | 2025-08-17 06:03:27.696 | 2025-08-17 00:33:27.695 UTC [44] LOG:  database system was shut down at 2025-08-17 00:33:26 UTC
+db  | 2025-08-17 06:03:27.710 | 2025-08-17 00:33:27.710 UTC [41] LOG:  database system is ready to accept connections
+db  | 2025-08-17 06:03:27.722 |  done
+db  | 2025-08-17 06:03:27.722 | server started
+db  | 2025-08-17 06:03:27.920 | CREATE DATABASE
+db  | 2025-08-17 06:03:27.921 | 
+db  | 2025-08-17 06:03:27.921 | 
+db  | 2025-08-17 06:03:27.921 | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db  | 2025-08-17 06:03:27.921 | 
+db  | 2025-08-17 06:03:27.923 | waiting for server to shut down...2025-08-17 00:33:27.923 UTC [41] LOG:  received fast shutdown request
+db  | 2025-08-17 06:03:27.931 | .2025-08-17 00:33:27.931 UTC [41] LOG:  aborting any active transactions
+db  | 2025-08-17 06:03:27.936 | 2025-08-17 00:33:27.935 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+db  | 2025-08-17 06:03:27.936 | 2025-08-17 00:33:27.936 UTC [42] LOG:  shutting down
+db  | 2025-08-17 06:03:27.943 | 2025-08-17 00:33:27.942 UTC [42] LOG:  checkpoint starting: shutdown immediate
+db  | 2025-08-17 06:03:28.125 | 2025-08-17 00:33:28.125 UTC [42] LOG:  checkpoint complete: wrote 921 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.041 s, sync=0.124 s, total=0.190 s; sync files=301, longest=0.036 s, average=0.001 s; distance=4239 kB, estimate=4239 kB
+db  | 2025-08-17 06:03:28.134 | 2025-08-17 00:33:28.134 UTC [41] LOG:  database system is shut down
+db  | 2025-08-17 06:03:28.225 |  done
+db  | 2025-08-17 06:03:28.225 | server stopped
+db  | 2025-08-17 06:03:28.226 | 
+db  | 2025-08-17 06:03:28.226 | PostgreSQL init process complete; ready for start up.
+db  | 2025-08-17 06:03:28.226 | 
+db  | 2025-08-17 06:03:28.265 | 2025-08-17 00:33:28.264 UTC [1] LOG:  starting PostgreSQL 15.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db  | 2025-08-17 06:03:28.265 | 2025-08-17 00:33:28.265 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db  | 2025-08-17 06:03:28.265 | 2025-08-17 00:33:28.265 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db  | 2025-08-17 06:03:28.274 | 2025-08-17 00:33:28.274 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db  | 2025-08-17 06:03:28.288 | 2025-08-17 00:33:28.288 UTC [57] LOG:  database system was shut down at 2025-08-17 00:33:28 UTC
+db  | 2025-08-17 06:03:28.305 | 2025-08-17 00:33:28.304 UTC [1] LOG:  database system is ready to accept connections
+web | 2025-08-17 06:03:35.520 | [2025-08-17 00:33:35 +0000] [1] [INFO] Starting gunicorn 23.0.0
+web | 2025-08-17 06:03:35.520 | [2025-08-17 00:33:35 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+web | 2025-08-17 06:03:35.520 | [2025-08-17 00:33:35 +0000] [1] [INFO] Using worker: sync
+web | 2025-08-17 06:03:35.528 | [2025-08-17 00:33:35 +0000] [7] [INFO] Booting worker with pid: 7
+web | 2025-08-17 06:03:35.567 | [2025-08-17 00:33:35 +0000] [8] [INFO] Booting worker with pid: 8
+web | 2025-08-17 06:03:36.821 | INFO:root:Using PostgreSQL database
+web | 2025-08-17 06:03:36.821 | INFO:root:Using PostgreSQL database
+db  | 2025-08-17 06:03:37.193 | 2025-08-17 00:33:37.192 UTC [70] ERROR:  duplicate key value violates unique constraint "pg_class_relname_nsp_index"
+db  | 2025-08-17 06:03:37.193 | 2025-08-17 00:33:37.192 UTC [70] DETAIL:  Key (relname, relnamespace)=(admin_id_seq, 2200) already exists.
+db  | 2025-08-17 06:03:37.193 | 2025-08-17 00:33:37.192 UTC [70] STATEMENT:  
+db  | 2025-08-17 06:03:37.193 | 	CREATE TABLE admin (
+db  | 2025-08-17 06:03:37.193 | 		id SERIAL NOT NULL, 
+db  | 2025-08-17 06:03:37.193 | 		username VARCHAR(80) NOT NULL, 
+db  | 2025-08-17 06:03:37.193 | 		password_hash VARCHAR(256) NOT NULL, 
+db  | 2025-08-17 06:03:37.193 | 		created_at TIMESTAMP WITHOUT TIME ZONE, 
+db  | 2025-08-17 06:03:37.193 | 		PRIMARY KEY (id), 
+db  | 2025-08-17 06:03:37.193 | 		UNIQUE (username)
+db  | 2025-08-17 06:03:37.193 | 	)
+db  | 2025-08-17 06:03:37.193 | 	
+db  | 2025-08-17 06:03:37.193 | 	
+web | 2025-08-17 06:03:37.221 | [2025-08-17 00:33:37 +0000] [8] [ERROR] Exception in worker process
+web | 2025-08-17 06:03:37.221 | Traceback (most recent call last):
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+web | 2025-08-17 06:03:37.221 |     self.dialect.do_execute(
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+web | 2025-08-17 06:03:37.221 |     cursor.execute(statement, parameters)
+web | 2025-08-17 06:03:37.221 | psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "pg_class_relname_nsp_index"
+web | 2025-08-17 06:03:37.221 | DETAIL:  Key (relname, relnamespace)=(admin_id_seq, 2200) already exists.
+web | 2025-08-17 06:03:37.221 | 
+web | 2025-08-17 06:03:37.221 | 
+web | 2025-08-17 06:03:37.221 | The above exception was the direct cause of the following exception:
+web | 2025-08-17 06:03:37.221 | 
+web | 2025-08-17 06:03:37.221 | Traceback (most recent call last):
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/arbiter.py", line 608, in spawn_worker
+web | 2025-08-17 06:03:37.221 |     worker.init_process()
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 135, in init_process
+web | 2025-08-17 06:03:37.221 |     self.load_wsgi()
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/workers/base.py", line 147, in load_wsgi
+web | 2025-08-17 06:03:37.221 |     self.wsgi = self.app.wsgi()
+web | 2025-08-17 06:03:37.221 |                 ^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/app/base.py", line 66, in wsgi
+web | 2025-08-17 06:03:37.221 |     self.callable = self.load()
+web | 2025-08-17 06:03:37.221 |                     ^^^^^^^^^^^
+web | 2025-08-17 06:03:37.221 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 57, in load
+web | 2025-08-17 06:03:37.221 |     return self.load_wsgiapp()
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/app/wsgiapp.py", line 47, in load_wsgiapp
+web | 2025-08-17 06:03:37.222 |     return util.import_app(self.app_uri)
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/gunicorn/util.py", line 370, in import_app
+web | 2025-08-17 06:03:37.222 |     mod = importlib.import_module(module)
+web | 2025-08-17 06:03:37.222 |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+web | 2025-08-17 06:03:37.222 |     return _bootstrap._gcd_import(name[level:], package, level)
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+web | 2025-08-17 06:03:37.222 |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+web | 2025-08-17 06:03:37.222 |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+web | 2025-08-17 06:03:37.222 |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+web | 2025-08-17 06:03:37.222 |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+web | 2025-08-17 06:03:37.222 |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+web | 2025-08-17 06:03:37.222 |   File "/app/main.py", line 1, in <module>
+web | 2025-08-17 06:03:37.222 |     from app import app
+web | 2025-08-17 06:03:37.222 |   File "/app/app.py", line 70, in <module>
+web | 2025-08-17 06:03:37.222 |     db.create_all()
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 900, in create_all
+web | 2025-08-17 06:03:37.222 |     self._call_for_binds(bind_key, "create_all")
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 881, in _call_for_binds
+web | 2025-08-17 06:03:37.222 |     getattr(metadata, op_name)(bind=engine)
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5900, in create_all
+web | 2025-08-17 06:03:37.222 |     bind._run_ddl_visitor(
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3249, in _run_ddl_visitor
+web | 2025-08-17 06:03:37.222 |     conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2456, in _run_ddl_visitor
+web | 2025-08-17 06:03:37.222 |     visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 664, in traverse_single
+web | 2025-08-17 06:03:37.222 |     return meth(obj, **kw)
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 928, in visit_metadata
+web | 2025-08-17 06:03:37.222 |     self.traverse_single(
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 664, in traverse_single
+web | 2025-08-17 06:03:37.222 |     return meth(obj, **kw)
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 966, in visit_table
+web | 2025-08-17 06:03:37.222 |     )._invoke_with(self.connection)
+web | 2025-08-17 06:03:37.222 |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 314, in _invoke_with
+web | 2025-08-17 06:03:37.222 |     return bind.execute(self)
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+web | 2025-08-17 06:03:37.222 |     return meth(
+web | 2025-08-17 06:03:37.222 |            ^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 180, in _execute_on_connection
+web | 2025-08-17 06:03:37.222 |     return connection._execute_ddl(
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1527, in _execute_ddl
+web | 2025-08-17 06:03:37.222 |     ret = self._execute_context(
+web | 2025-08-17 06:03:37.222 |           ^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1843, in _execute_context
+web | 2025-08-17 06:03:37.222 |     return self._exec_single_context(
+web | 2025-08-17 06:03:37.222 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1983, in _exec_single_context
+web | 2025-08-17 06:03:37.222 |     self._handle_dbapi_exception(
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+web | 2025-08-17 06:03:37.222 |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1964, in _exec_single_context
+web | 2025-08-17 06:03:37.222 |     self.dialect.do_execute(
+web | 2025-08-17 06:03:37.222 |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 942, in do_execute
+web | 2025-08-17 06:03:37.222 |     cursor.execute(statement, parameters)
+web | 2025-08-17 06:03:37.222 | sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "pg_class_relname_nsp_index"
+web | 2025-08-17 06:03:37.222 | DETAIL:  Key (relname, relnamespace)=(admin_id_seq, 2200) already exists.
+web | 2025-08-17 06:03:37.222 | 
+web | 2025-08-17 06:03:37.222 | [SQL: 
+web | 2025-08-17 06:03:37.222 | CREATE TABLE admin (
+web | 2025-08-17 06:03:37.222 | 	id SERIAL NOT NULL, 
+web | 2025-08-17 06:03:37.222 | 	username VARCHAR(80) NOT NULL, 
+web | 2025-08-17 06:03:37.222 | 	password_hash VARCHAR(256) NOT NULL, 
+web | 2025-08-17 06:03:37.222 | 	created_at TIMESTAMP WITHOUT TIME ZONE, 
+web | 2025-08-17 06:03:37.222 | 	PRIMARY KEY (id), 
+web | 2025-08-17 06:03:37.222 | 	UNIQUE (username)
+web | 2025-08-17 06:03:37.222 | )
+web | 2025-08-17 06:03:37.222 | 
+web | 2025-08-17 06:03:37.222 | ]
+web | 2025-08-17 06:03:37.222 | (Background on this error at: https://sqlalche.me/e/20/gkpj)
+web | 2025-08-17 06:03:37.222 | [2025-08-17 00:33:37 +0000] [8] [INFO] Worker exiting (pid: 8)
+web | 2025-08-17 06:03:37.435 | [2025-08-17 00:33:37 +0000] [1] [ERROR] Worker (pid:8) exited with code 3
+web | 2025-08-17 06:03:37.448 | INFO:root:Default admin user created: username=admin, password=admin123
+web | 2025-08-17 06:03:37.448 | [2025-08-17 00:33:37 +0000] [7] [INFO] Worker exiting (pid: 7)
+web | 2025-08-17 06:03:37.636 | [2025-08-17 00:33:37 +0000] [1] [ERROR] Shutting down: Master
+web | 2025-08-17 06:03:37.636 | [2025-08-17 00:33:37 +0000] [1] [ERROR] Reason: Worker failed to boot.
+web | 2025-08-17 06:03:38.747 | [2025-08-17 00:33:38 +0000] [1] [INFO] Starting gunicorn 23.0.0
+web | 2025-08-17 06:03:38.747 | [2025-08-17 00:33:38 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+web | 2025-08-17 06:03:38.747 | [2025-08-17 00:33:38 +0000] [1] [INFO] Using worker: sync
+web | 2025-08-17 06:03:38.752 | [2025-08-17 00:33:38 +0000] [7] [INFO] Booting worker with pid: 7
+web | 2025-08-17 06:03:38.784 | [2025-08-17 00:33:38 +0000] [8] [INFO] Booting worker with pid: 8
+web | 2025-08-17 06:03:39.719 | INFO:root:Using PostgreSQL database
+web | 2025-08-17 06:03:39.719 | INFO:root:Using PostgreSQL database

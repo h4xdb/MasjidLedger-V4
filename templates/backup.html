@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Data Backup & Restore - Masjid ERP{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-database me-2"></i>Data Backup & Restore</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Backup & Restore</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Backup Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-download me-2"></i>Create Backup
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Create a complete backup of all your data including categories, receipt books, receipts, and expenses. 
+                        The backup file will be saved with the extension <strong>.erpbkp</strong>.
+                    </p>
+                    
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Current Database Statistics:</strong>
+                        <ul class="mb-0 mt-2" id="backup-stats">
+                            <li>Loading statistics...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('backup.create_backup') }}" class="btn btn-success btn-lg">
+                            <i class="fas fa-download me-2"></i>Download Backup File
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restore Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-upload me-2"></i>Restore Backup
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Restore data from a previously created backup file. Please select a valid <strong>.erpbkp</strong> file.
+                    </p>
+                    
+                    <div class="alert alert-warning" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Warning:</strong> Restoring will replace all current data except admin users. 
+                        Create a backup first if you want to keep your current data.
+                    </div>
+                    
+                    <form action="{{ url_for('backup.restore_backup') }}" method="post" enctype="multipart/form-data" onsubmit="return confirmRestore()">
+                        <div class="mb-3">
+                            <label for="backup_file" class="form-label">Select Backup File (.erpbkp)</label>
+                            <input type="file" class="form-control" id="backup_file" name="backup_file" accept=".erpbkp" required>
+                            <div class="form-text">Only .erpbkp files are accepted</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="restore_type" class="form-label">Restore Type</label>
+                            <select class="form-select" id="restore_type" name="restore_type">
+                                <option value="replace">Replace all data (recommended)</option>
+                                <option value="merge">Merge with existing data</option>
+                            </select>
+                            <div class="form-text">Replace will clear current data, merge will add to existing data</div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-upload me-2"></i>Restore from Backup
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-question-circle me-2"></i>Backup & Restore Instructions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-download me-2"></i>Creating Backups</h6>
+                            <ul>
+                                <li>Click "Download Backup File" to create a complete backup</li>
+                                <li>The file will be automatically named with date and time</li>
+                                <li>Store backup files in a safe location</li>
+                                <li>Regular backups are recommended (daily/weekly)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-upload me-2"></i>Restoring Backups</h6>
+                            <ul>
+                                <li>Select a valid .erpbkp file from your computer</li>
+                                <li>Choose "Replace" to completely restore from backup</li>
+                                <li>Choose "Merge" to add backup data to existing data</li>
+                                <li>Admin users are preserved for security</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-light mt-3" role="alert">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Best Practices:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Always create a backup before making major changes</li>
+                            <li>Store backups in multiple locations (local computer, cloud storage)</li>
+                            <li>Test restore process periodically with old backups</li>
+                            <li>Keep backup files organized with clear naming conventions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmRestore() {
+    const fileInput = document.getElementById('backup_file');
+    const restoreType = document.getElementById('restore_type').value;
+    
+    if (!fileInput.files || fileInput.files.length === 0) {
+        alert('Please select a backup file first.');
+        return false;
+    }
+    
+    const fileName = fileInput.files[0].name;
+    if (!fileName.endsWith('.erpbkp')) {
+        alert('Please select a valid .erpbkp backup file.');
+        return false;
+    }
+    
+    let message = `Are you sure you want to restore from "${fileName}"?\n\n`;
+    if (restoreType === 'replace') {
+        message += 'This will REPLACE all your current data (except admin users).\n';
+        message += 'Make sure you have a backup of your current data if needed.';
+    } else {
+        message += 'This will ADD the backup data to your existing data.\n';
+        message += 'This may result in duplicate entries.';
+    }
+    
+    return confirm(message);
+}
+
+// Load backup statistics
+function loadBackupStats() {
+    fetch('{{ url_for("backup.backup_info") }}')
+        .then(response => response.json())
+        .then(data => {
+            const statsList = document.getElementById('backup-stats');
+            statsList.innerHTML = `
+                <li>Income Categories: ${data.income_categories}</li>
+                <li>Expense Categories: ${data.expense_categories}</li>
+                <li>Receipt Books: ${data.receipt_books}</li>
+                <li>Receipts: ${data.receipts}</li>
+                <li>Expenses: ${data.expenses}</li>
+                <li><strong>Total Records: ${data.total_records}</strong></li>
+            `;
+        })
+        .catch(error => {
+            console.error('Error loading backup stats:', error);
+            document.getElementById('backup-stats').innerHTML = '<li>Error loading statistics</li>';
+        });
+}
+
+// Load stats when page loads
+document.addEventListener('DOMContentLoaded', loadBackupStats);
+</script>
+{% endblock %}

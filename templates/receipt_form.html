@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Form - {{ book.book_name }} - Masjid ERP System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-receipt me-2"></i>{{ book.book_name }} ({{ book.book_number }})</h1>
+    <a href="{{ url_for('main.receipts') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Books
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Create New Receipt</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.add_receipt') }}">
+                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                    
+                    <div class="mb-3">
+                        <label for="receipt_number" class="form-label">Receipt Number *</label>
+                        <input type="number" class="form-control" id="receipt_number" name="receipt_number" 
+                               value="{{ book.current_number }}" min="{{ book.starting_number }}" 
+                               max="{{ book.ending_number }}" required>
+                        <div class="form-text">Range: {{ book.starting_number }} - {{ book.ending_number }}</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" id="amount" name="amount" 
+                                   step="0.01" min="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">Income Category *</label>
+                        <select class="form-select" id="category_id" name="category_id" required>
+                            <option value="">Select Category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date *</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-save me-2"></i>Create Receipt
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5>Recent Receipts from This Book</h5>
+                <span class="badge bg-primary">{{ receipts|length }} receipts</span>
+            </div>
+            <div class="card-body">
+                {% if receipts %}
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-sm">
+                            <thead class="sticky-top bg-light">
+                                <tr>
+                                    <th>Receipt #</th>
+                                    <th>Amount</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for receipt in receipts %}
+                                <tr>
+                                    <td><strong>{{ receipt.receipt_number }}</strong></td>
+                                    <td>₹{{ "%.2f"|format(receipt.amount) }}</td>
+                                    <td>{{ receipt.income_category.name }}</td>
+                                    <td>{{ receipt.date.strftime('%m/%d') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-receipt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No receipts created yet for this book</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set today's date as default
+document.getElementById('date').valueAsDate = new Date();
+</script>
+{% endblock %}

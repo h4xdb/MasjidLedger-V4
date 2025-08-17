@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Export Data{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-file-export me-2"></i>Export Data</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Export Data</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <!-- First Row: PDF Export -->
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-file-pdf me-2"></i>Export to PDF
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <p class="card-text">
+                                        Generate a comprehensive PDF financial report including:
+                                    </p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>Financial Summary</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Income Categories Overview</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Expense Categories Overview</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Professional Formatting</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Print-Ready Layout</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4 d-flex align-items-center">
+                                    <div class="text-center w-100">
+                                        <div class="alert alert-info mb-3">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Perfect for presentations and official reports
+                                        </div>
+                                        <a href="{{ url_for('export.export_pdf') }}" class="btn btn-danger btn-lg">
+                                            <i class="fas fa-file-pdf me-2"></i>Export PDF Report
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row: Excel Exports -->
+            <div class="row">
+                <!-- Comprehensive Audit Excel Export Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-file-excel me-2"></i>Comprehensive Audit Excel
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Export complete audit-ready data with detailed analysis:
+                            </p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Audit Summary & Financial Overview</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Complete Receipts Register with Running Balance</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Complete Expenses Register with Totals</li>
+                                <li><i class="fas fa-check text-success me-2"></i><strong>Individual Receipt Book Sheets</strong> with complete details</li>
+                                <li><i class="fas fa-check text-success me-2"></i><strong>Individual Income Category Sheets</strong> with all receipts</li>
+                                <li><i class="fas fa-check text-success me-2"></i><strong>Individual Expense Category Sheets</strong> with all expenses</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Receipt Books Summary with Gap Analysis</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Categories Summary & Performance</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Monthly Financial Analysis</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Data Validation & Anomaly Detection</li>
+                            </ul>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-clipboard-check me-2"></i>
+                                <strong>Perfect for auditing:</strong> Includes verification status, transaction IDs, and data integrity checks
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="{{ url_for('export.export_excel_audit') }}" class="btn btn-success">
+                                <i class="fas fa-file-excel me-2"></i>Export Audit Excel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Excel Export Card -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-file-excel me-2"></i>Simple Excel Export
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Export basic data in Excel format with multiple sheets:
+                            </p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Financial Summary</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Income Categories</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Expense Categories</li>
+                                <li><i class="fas fa-check text-success me-2"></i>All Receipts Data</li>
+                                <li><i class="fas fa-check text-success me-2"></i>All Expenses Data</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Receipt Books</li>
+                            </ul>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Ideal for basic data analysis and reporting
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="{{ url_for('export.export_excel') }}" class="btn btn-info">
+                                <i class="fas fa-file-excel me-2"></i>Export Simple Excel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Row: Export Information -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-info-circle me-2"></i>Export Information & Features
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6><i class="fas fa-file-pdf me-2 text-danger"></i>PDF Export Features</h6>
+                                    <ul>
+                                        <li>Professional report layout</li>
+                                        <li>Summary tables with totals</li>
+                                        <li>Category-wise breakdown</li>
+                                        <li>Formatted in Indian Rupee (₹)</li>
+                                        <li>Ready for printing or sharing</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6><i class="fas fa-file-excel me-2 text-success"></i>Audit Excel Features</h6>
+                                    <ul>
+                                        <li>Complete transaction registers</li>
+                                        <li>Individual sheets per receipt book</li>
+                                        <li>Individual sheets per category</li>
+                                        <li>Running balance calculations</li>
+                                        <li>Receipt sequence analysis</li>
+                                        <li>Data validation checks</li>
+                                        <li>Monthly trend analysis</li>
+                                        <li>Anomaly detection</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6><i class="fas fa-file-excel me-2 text-info"></i>Simple Excel Features</h6>
+                                    <ul>
+                                        <li>Basic data worksheets</li>
+                                        <li>Summary information</li>
+                                        <li>Category breakdowns</li>
+                                        <li>Easy sorting and filtering</li>
+                                        <li>Quick analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h6><i class="fas fa-lightbulb me-2 text-info"></i>Usage Recommendations</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li><strong>PDF Reports:</strong> Use for board meetings, annual reports, or official documentation</li>
+                                            <li><strong>Audit Excel:</strong> Use for comprehensive auditing, compliance reviews, and detailed financial analysis</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li><strong>Simple Excel:</strong> Use for basic data analysis, creating charts, or importing into other systems</li>
+                                            <li><strong>File Names:</strong> All exports include timestamps for easy identification and version tracking</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
